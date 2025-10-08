@@ -1,0 +1,117 @@
+
+# Azure Pipelines DevSecOps Template
+# This template demonstrates how to integrate DevSecOps practices into your Azure Pipeline.
+# Each stage and step is commented to explain its purpose. Replace or customize steps as needed for your environment and tools.
+
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+
+stages:
+
+  # Stage 1: Build and Test
+  - stage: Build
+    displayName: 'Build and Test'
+    jobs:
+      - job: Build
+        steps:
+          # Checkout the source code from the repository
+          - checkout: self
+
+          # Install the required Node.js version
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '16.x'
+            displayName: 'Install Node.js'
+
+          # Install project dependencies
+          - script: npm install
+            displayName: 'Install dependencies'
+
+          # Run unit and integration tests
+          - script: npm test
+            displayName: 'Run tests'
+
+
+  # Stage 2: Static Application Security Testing (SAST)
+  - stage: SAST
+    displayName: 'Static Application Security Testing (SAST)'
+    jobs:
+      - job: SAST
+        steps:
+          # Run a SAST tool to scan source code for vulnerabilities
+          - script: |
+              echo "Run SAST tool (e.g., Microsoft Security DevOps, SonarCloud, Fortify)"
+              # Example: msdevsec scan --source .
+            displayName: 'Run SAST scan'
+
+
+  # Stage 3: Dynamic Application Security Testing (DAST)
+  - stage: DAST
+    displayName: 'Dynamic Application Security Testing (DAST)'
+    jobs:
+      - job: DAST
+        steps:
+          # Run a DAST tool to scan the running application for vulnerabilities
+          - script: |
+              echo "Run DAST tool (e.g., OWASP ZAP, WebInspect)"
+              # Example: zap-baseline.py -t http://localhost:3000
+            displayName: 'Run DAST scan'
+
+
+  # Stage 4: Dependency/Container Scanning
+  - stage: DependencyScan
+    displayName: 'Dependency/Container Scanning'
+    jobs:
+      - job: DependencyScan
+        steps:
+          # Scan dependencies and/or container images for known vulnerabilities
+          - script: |
+              echo "Run dependency scanner (e.g., Trivy, Snyk)"
+              # Example: trivy fs .
+            displayName: 'Run dependency scan'
+
+
+  # Stage 5: Secrets Detection
+  - stage: SecretsScan
+    displayName: 'Secrets Detection'
+    jobs:
+      - job: SecretsScan
+        steps:
+          # Scan the codebase for hardcoded secrets (API keys, passwords, etc.)
+          - script: |
+              echo "Run secrets detection tool (e.g., Gitleaks, Microsoft Security DevOps)"
+              # Example: gitleaks detect --source .
+            displayName: 'Run secrets scan'
+
+
+  # Stage 6: Aggregate and Report Results
+  - stage: Report
+    displayName: 'Aggregate and Report Results'
+    jobs:
+      - job: Report
+        steps:
+          # Aggregate the results from all security scans and generate a unified report
+          - script: |
+              echo "Aggregate results and generate security report"
+              # Example: custom script to collect and publish reports
+            displayName: 'Generate security report'
+
+
+  # Stage 7: Deploy if Secure
+  - stage: Deploy
+    displayName: 'Deploy if Secure'
+    condition: succeeded()
+    jobs:
+      - job: Deploy
+        steps:
+          # Deploy the application only if all previous stages succeeded and security checks passed
+          - script: |
+              echo "Deploy application if all security checks pass"
+              # Example: az webapp deploy ...
+            displayName: 'Deploy application'

@@ -1,0 +1,71 @@
+// Jenkins DevSecOps Pipeline Template
+// This template demonstrates how to integrate DevSecOps practices into your Jenkins pipeline.
+// Each stage and step is commented to explain its purpose. Replace or customize steps as needed for your environment and tools.
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                // Checkout the source code from the repository
+                checkout scm
+            }
+        }
+        stage('Build & Test') {
+            steps {
+                // Install dependencies and run tests
+                sh 'npm install'
+                sh 'npm test'
+            }
+        }
+        stage('SAST') {
+            steps {
+                // Run a SAST tool to scan source code for vulnerabilities
+                sh 'echo "Run SAST tool (e.g., Fortify, SonarQube, Checkmarx)"'
+                // Example: sh 'fortify-scan.sh'
+            }
+        }
+        stage('DAST') {
+            steps {
+                // Run a DAST tool to scan the running application for vulnerabilities
+                sh 'echo "Run DAST tool (e.g., OWASP ZAP, WebInspect)"'
+                // Example: sh 'zap-baseline.py -t http://localhost:3000'
+            }
+        }
+        stage('Dependency Scan') {
+            steps {
+                // Scan dependencies for known vulnerabilities
+                sh 'echo "Run dependency scanner (e.g., Trivy, Snyk)"'
+                // Example: sh 'trivy fs .'
+            }
+        }
+        stage('Secrets Scan') {
+            steps {
+                // Scan the codebase for hardcoded secrets
+                sh 'echo "Run secrets detection tool (e.g., Gitleaks)"'
+                // Example: sh 'gitleaks detect --source .'
+            }
+        }
+        stage('Report') {
+            steps {
+                // Aggregate the results from all security scans and generate a unified report
+                sh 'echo "Aggregate results and generate security report"'
+                // Example: sh 'generate-report.sh'
+            }
+        }
+        stage('Deploy') {
+            when {
+                expression {
+                    // Only deploy if all previous stages succeeded
+                    currentBuild.result == null || currentBuild.result == 'SUCCESS'
+                }
+            }
+            steps {
+                // Deploy the application if all security checks pass
+                sh 'echo "Deploy application if all security checks pass"'
+                // Example: sh 'npm run deploy'
+            }
+        }
+    }
+}
