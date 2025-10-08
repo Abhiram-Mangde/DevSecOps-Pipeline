@@ -1,6 +1,26 @@
 
 # DevSecOps Pipeline with Fortify, Web Inspect, and Audit Workbench
 
+## DevSecOps Pipeline Templates
+
+This repository provides ready-to-use templates for integrating DevSecOps practices into various CI/CD platforms. Each template demonstrates how to automate security checks (SAST, DAST, dependency scanning, etc.) using popular tools.
+
+### Available Templates
+
+| Platform         | Folder                                      | Use Cases                                                      |
+|------------------|---------------------------------------------|---------------------------------------------------------------|
+| Jenkins          | [templates/jenkins](templates/jenkins)      | SAST, DAST, dependency scanning, secret scanning               |
+| GitHub Actions   | [templates/github-actions](templates/github-actions) | Security scanning in GitHub workflows, SAST, DAST, secrets     |
+| GitLab CI        | [templates/gitlab-ci](templates/gitlab-ci)  | Security checks in GitLab pipelines, SAST, DAST, dependencies  |
+| Azure Pipelines  | [templates/azure-pipelines](templates/azure-pipelines) | Security automation in Azure DevOps, SAST, DAST, compliance    |
+
+Each folder contains:
+- Example pipeline configuration files (YAML, Jenkinsfile, etc.)
+- Instructions for integrating security tools
+- Guidance on customizing the templates for your environment
+
+Contributions for additional platforms and tools are welcome!
+
 ## Project Overview
 
 This project aims to integrate **DevSecOps** practices into the CI/CD pipeline by using tools like **Fortify**, **Web Inspect**, and **Audit Workbench**. These tools help identify vulnerabilities early in the software development lifecycle (SDLC) and ensure that the application is secure before it reaches production. This repository includes the necessary scripts, pipeline files, and configurations to automate these security checks as part of the CI/CD pipeline.

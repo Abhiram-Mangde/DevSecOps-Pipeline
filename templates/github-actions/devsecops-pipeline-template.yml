@@ -1,0 +1,94 @@
+# GitHub Actions DevSecOps Pipeline Template
+# This template demonstrates how to integrate DevSecOps practices into your GitHub Actions workflow.
+# Each step is commented to explain its purpose. Replace or customize steps as needed for your environment and tools.
+
+name: DevSecOps CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout the repository code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '16'
+
+      # Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # Run tests
+      - name: Run tests
+        run: npm test
+
+  sast:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      # Run a SAST tool to scan source code for vulnerabilities
+      - name: Run SAST scan
+        run: |
+          echo "Run SAST tool (e.g., CodeQL, SonarCloud, Fortify)"
+          # Example: codeql analyze ...
+
+  dast:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      # Run a DAST tool to scan the running application for vulnerabilities
+      - name: Run DAST scan
+        run: |
+          echo "Run DAST tool (e.g., OWASP ZAP, WebInspect)"
+          # Example: zap-baseline.py -t http://localhost:3000
+
+  dependency_scan:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      # Scan dependencies for known vulnerabilities
+      - name: Run dependency scan
+        run: |
+          echo "Run dependency scanner (e.g., Trivy, Snyk)"
+          # Example: trivy fs .
+
+  secrets_scan:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      # Scan the codebase for hardcoded secrets
+      - name: Run secrets scan
+        run: |
+          echo "Run secrets detection tool (e.g., Gitleaks, GitHub Advanced Security)"
+          # Example: gitleaks detect --source .
+
+  report:
+    runs-on: ubuntu-latest
+    needs: [sast, dast, dependency_scan, secrets_scan]
+    steps:
+      # Aggregate the results from all security scans and generate a unified report
+      - name: Generate security report
+        run: |
+          echo "Aggregate results and generate security report"
+          # Example: custom script to collect and publish reports
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: report
+    if: ${{ success() }}
+    steps:
+      # Deploy the application only if all previous jobs succeeded and security checks passed
+      - name: Deploy application
+        run: |
+          echo "Deploy application if all security checks pass"
+          # Example: npm run deploy

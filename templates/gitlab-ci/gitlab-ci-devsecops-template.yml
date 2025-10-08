@@ -1,0 +1,78 @@
+# GitLab CI DevSecOps Pipeline Template
+# This template demonstrates how to integrate DevSecOps practices into your GitLab CI/CD pipeline.
+# Each stage and job is commented to explain its purpose. Replace or customize steps as needed for your environment and tools.
+
+stages:
+  - build
+  - test
+  - sast
+  - dast
+  - dependency_scan
+  - secrets_scan
+  - report
+  - deploy
+
+# Stage 1: Build
+build:
+  stage: build
+  script:
+    # Install dependencies
+    - echo "Install dependencies"
+    - npm install
+
+# Stage 2: Test
+unit_test:
+  stage: test
+  script:
+    # Run unit and integration tests
+    - echo "Run tests"
+    - npm test
+
+# Stage 3: Static Application Security Testing (SAST)
+sast:
+  stage: sast
+  script:
+    # Run a SAST tool to scan source code for vulnerabilities
+    - echo "Run SAST tool (e.g., GitLab SAST, SonarQube, Fortify)"
+    # Example: gl-sast scan
+
+# Stage 4: Dynamic Application Security Testing (DAST)
+dast:
+  stage: dast
+  script:
+    # Run a DAST tool to scan the running application for vulnerabilities
+    - echo "Run DAST tool (e.g., GitLab DAST, OWASP ZAP, WebInspect)"
+    # Example: gl-dast scan
+
+# Stage 5: Dependency/Container Scanning
+dependency_scan:
+  stage: dependency_scan
+  script:
+    # Scan dependencies and/or container images for known vulnerabilities
+    - echo "Run dependency scanner (e.g., Trivy, Snyk)"
+    # Example: trivy fs .
+
+# Stage 6: Secrets Detection
+secrets_scan:
+  stage: secrets_scan
+  script:
+    # Scan the codebase for hardcoded secrets (API keys, passwords, etc.)
+    - echo "Run secrets detection tool (e.g., Gitleaks, GitLab Secret Detection)"
+    # Example: gitleaks detect --source .
+
+# Stage 7: Aggregate and Report Results
+report:
+  stage: report
+  script:
+    # Aggregate the results from all security scans and generate a unified report
+    - echo "Aggregate results and generate security report"
+    # Example: custom script to collect and publish reports
+
+# Stage 8: Deploy if Secure
+deploy:
+  stage: deploy
+  script:
+    # Deploy the application only if all previous stages succeeded and security checks passed
+    - echo "Deploy application if all security checks pass"
+    # Example: npm run deploy
+  when: on_success
